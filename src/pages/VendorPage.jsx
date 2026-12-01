@@ -7,10 +7,8 @@ import { Loading, ErrorMessage } from "../components/Status.jsx";
 function VendorPage() {
   const { id } = useParams();
 
-  // Student selects how the menu should be sorted.
   const [sortBy, setSortBy] = useState("default");
 
-  // Firestore will return the menu in the selected order.
   const { vendor, menu, loading, error } = useVendor(id, sortBy);
 
   if (loading) return <Loading />;
@@ -32,6 +30,8 @@ function VendorPage() {
   const items = menu.map((item) => ({
     ...item,
     vendorName: vendor.name,
+
+    vendorOwnerUid: vendor.ownerUid ?? null,
   }));
 
   return (

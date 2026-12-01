@@ -12,22 +12,50 @@ import {
 
 import { auth } from "../firebase.js";
 import { AuthContext } from "./auth-context.js";
+import { ensureUserProfile, subscribeToProfile } from "../services/users.js";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [profile, setProfile] = useState(null);
 
-  // Listen for login and logout changes
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+    let stopProfile = () => {};
+
+    const stopAuth = onAuthStateChanged(auth, async (firebaseUser) => {
+      stopProfile();
       setUser(firebaseUser);
-      setLoading(false);
+
+      if (!firebaseUser) {
+        setProfile(null);
+        setLoading(false);
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        await ensureUserProfile(firebaseUser);
+      } catch (err) {
+        console.error(err);
+      }
+
+      stopProfile = subscribeToProfile(
+        firebaseUser.uid,
+        (p) => {
+          setProfile(p);
+          setLoading(false);
+        },
+        () => setLoading(false),
+      );
     });
 
-    return unsubscribe;
+    return () => {
+      stopAuth();
+      stopProfile();
+    };
   }, []);
 
-  // Register a new account
   async function register(name, email, password) {
     const credential = await createUserWithEmailAndPassword(
       auth,
@@ -39,29 +67,32 @@ export function AuthProvider({ children }) {
       displayName: name,
     });
 
+    await ensureUserProfile(credential.user, name);
+
     setUser({
       ...credential.user,
       displayName: name,
     });
   }
 
-  // Login using email and password
   function login(email, password) {
     return signInWithEmailAndPassword(auth, email, password);
   }
 
-  // Login using Google
   function loginWithGoogle() {
     return signInWithPopup(auth, new GoogleAuthProvider());
   }
 
-  // Logout
   function logout() {
     return signOut(auth);
   }
 
+  const role = profile?.role ?? null;
+
   const value = {
     user,
+    profile,
+    role,
     loading,
     register,
     login,

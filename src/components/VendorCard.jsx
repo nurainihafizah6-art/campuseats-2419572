@@ -7,6 +7,17 @@ function VendorCard({ vendor }) {
         <h3>{vendor.name}</h3>
 
         {vendor.description && <p>{vendor.description}</p>}
+
+        <p
+          style={{
+            color: vendor.isOpen ? "#15803d" : "#dc2626",
+            fontWeight: 600,
+            fontSize: "14px",
+            marginTop: "8px",
+          }}
+        >
+          ● {vendor.isOpen ? "Open" : "Closed"}
+        </p>
       </div>
     </Link>
   );
