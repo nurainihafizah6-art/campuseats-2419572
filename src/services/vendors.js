@@ -124,6 +124,17 @@ export const setItemAvailable = (vendorId, itemId, available) =>
     available,
   });
 
+// Week 7: Personal feature - Update menu item popularity
+export async function updateItemPopularity(vendorId, itemId, popularity) {
+  if (!Number.isInteger(popularity) || popularity < 0) {
+    throw new Error("Popularity must be a non-negative whole number.");
+  }
+
+  await updateDoc(doc(db, "vendors", vendorId, "menu", itemId), {
+    popularity,
+  });
+}
+
 export const deleteMenuItem = (vendorId, itemId) =>
   deleteDoc(doc(db, "vendors", vendorId, "menu", itemId));
 
