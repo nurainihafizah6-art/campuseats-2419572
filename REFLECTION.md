@@ -29,3 +29,22 @@ My personal feature is sorting menu items by price and popularity using Cloud Fi
 menuQuery = query(menuRef, orderBy("price", "asc"));
 
 The application also supports sorting by highest price and highest popularity using different orderBy() queries. Since the function uses onSnapshot(), any changes to the price or popularity in Firestore will automatically update the menu without refreshing the page.
+
+## Week 7 reflection
+
+### Question 1:Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+
+match /menu/{itemId} {
+allow read: if true;
+allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+
+The first line identifies the menu documents under each vendor in Firestore. The allow read: if true line allows everyone to view the menu items including users who have not logged in. Next, the isAdmin() condition allows an admin to make changes to the menu. Moreover, the signedIn() condition checks whether the user has logged in. The vendorOwner(vendorId) == request.auth.uid condition checks whether the current user is the owner of the shop. If the user is neither an admin nor the shop owner, Firestore will reject the write request. Lastly, I tested this rule in the Rules Playground and confirmed that a student cannot change the price or popularity of a menu item.
+
+### Question 2: For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+For the users collection, users can read and update their own profile but they cannot change their own role. New users only can create their own profile with the student role, while admins can read, update and delete user profiles. Next, for the vendors collection, everyone can read approved shops, while admins and shop owners can also read the relevant unapproved shops. Other than that, signed-in users can submit their own unapproved vendor applications, while shop owners can update their shop information without changing its ownership or approval status, and admins can manage all shops. For the menu subcollection, everyone can read the menu items but only admins and the shop owner can make changes. For the orders collection, students can read their own orders, vendors can read orders assigned to them and admins can read all orders. Students can create their own order with the received status and correct vendor owner information, but they only can change the pickup time or cancel an order while the status is still received. Lastly, vendors can update the status of orders assigned to them but they cannot change other order details.
+
+### Question 3: Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+Hiding the vendor buttons in React only prevents students from seeing the buttons on the webpage. It does not actually prevent them from sending a request directly to Firestore using the browser developer tools. For example, a student could try to use the updateDoc() function to change the price of a menu item without using the vendor dashboard. The Firestore security rules are responsible for checking whether the user has permission to perform the requested action. If the student is not the shop owner or admin, Firestore will reject the request. I tested this using the Rules Playground and the student's request to update the menu price was denied. This shows that hiding buttons helps manage the user interface but Firestore security rules provide the actual protection.

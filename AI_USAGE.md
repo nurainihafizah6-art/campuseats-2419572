@@ -44,3 +44,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: To guide me step by step for Lab 6 which includes displaying live vendor and menu data, and implementing my personal sorting feature using Firestore queries
 - What I kept, changed or rejected, and why: I used orderBy() to sort menu items by price and popularity and I adjusted the suggested code to make sure it worked with my existing CampusEats features
 - One thing that AI got wrong and how I fixed it: The AI accidentally removed one of my existing sorting options when updating VendorPage.jsx. My dropdown originally had four options but the suggested code only had three. I noticed the mistake and fixed it by adding back the Price: High to Low option and updating the Firestore query in vendors.js
+
+## Week 7
+
+- Tool(s): ChatGPT
+- What I asked for: To guide me step by step for Lab 7 especially about the Firestore security rules and my personal popularity sorting feature
+- What I kept, changed or rejected, and why: I added popularity editing controls to the vendor dashboard so the shop owner can update the popularity score of each menu item.
+- One thing that AI got wrong and how I fixed it: During security testing, the AI initially guided me to test older order that did not contain the vendorOwnerUid field which leads to error when Firestore evaluated the security rule. Then, I checked the order document and used a suitable order to complete the security test successfully
