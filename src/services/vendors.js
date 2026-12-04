@@ -4,7 +4,6 @@ import {
   onSnapshot,
   writeBatch,
   query,
-  orderBy,
   where,
   addDoc,
   setDoc,
@@ -13,6 +12,7 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 import { db } from "../firebase.js";
+import { sortMenu } from "../features.js";
 
 const list = (snapshot) =>
   snapshot.docs.map((d) => ({
@@ -35,21 +35,12 @@ export function subscribeToVendor(vendorId, onData, onError) {
   );
 }
 
+// Week 8: Personal feature - Testable menu sorting
 export function subscribeToMenu(vendorId, onData, onError, sortBy = "default") {
   const menuRef = collection(db, "vendors", vendorId, "menu");
 
-  let menuQuery = menuRef;
-
-  if (sortBy === "price") {
-    menuQuery = query(menuRef, orderBy("price", "asc"));
-  } else if (sortBy === "price-desc") {
-    menuQuery = query(menuRef, orderBy("price", "desc"));
-  } else if (sortBy === "popularity") {
-    menuQuery = query(menuRef, orderBy("popularity", "desc"));
-  }
-
   return onSnapshot(
-    menuQuery,
+    menuRef,
     (snapshot) => {
       const items = snapshot.docs.map((d) => ({
         id: d.id,
@@ -57,7 +48,7 @@ export function subscribeToMenu(vendorId, onData, onError, sortBy = "default") {
         ...d.data(),
       }));
 
-      onData(items);
+      onData(sortMenu(items, sortBy));
     },
     onError,
   );
