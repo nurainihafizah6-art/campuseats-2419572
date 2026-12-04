@@ -1,5 +1,11 @@
 # React + Vite
 
+## Live Application
+
+CampusEats is deployed using Firebase Hosting.
+
+**Live URL:** [https://campuseats-2419572.web.app](https://campuseats-2419572.web.app)
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

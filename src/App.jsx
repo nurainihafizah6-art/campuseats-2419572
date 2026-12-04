@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 
 import Layout from "./components/Layout.jsx";
@@ -6,7 +7,6 @@ import VendorPage from "./pages/VendorPage.jsx";
 import CartPage from "./pages/CartPage.jsx";
 import OrdersPage from "./pages/OrdersPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
-import SeedPage from "./pages/SeedPage.jsx";
 
 // Week 5: Firebase Authentication
 import { AuthProvider } from "./context/AuthProvider.jsx";
@@ -17,8 +17,11 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 // Week 7: Roles and vendor applications
 import RoleRoute from "./components/RoleRoute.jsx";
 import BecomeVendorPage from "./pages/BecomeVendorPage.jsx";
-import AdminPage from "./pages/AdminPage.jsx";
-import DashboardPage from "./pages/DashboardPage.jsx";
+
+// Week 8: Lazy loading
+const DashboardPage = lazy(() => import("./pages/DashboardPage.jsx"));
+const AdminPage = lazy(() => import("./pages/AdminPage.jsx"));
+const SeedPage = lazy(() => import("./pages/SeedPage.jsx"));
 
 function App() {
   return (

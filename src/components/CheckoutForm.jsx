@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { validateCheckout } from "../validation.js";
 
 function CheckoutForm({ defaultName = "", onPlaceOrder }) {
   const [name, setName] = useState(defaultName);
@@ -9,20 +10,13 @@ function CheckoutForm({ defaultName = "", onPlaceOrder }) {
   function handleSubmit(e) {
     e.preventDefault();
 
-    const newErrors = {};
+    const values = {
+      name,
+      mahallah,
+      pickupTime,
+    };
 
-    if (name.trim().length < 3) {
-      newErrors.name = "Name must be at least 3 characters.";
-    }
-
-    if (!mahallah) {
-      newErrors.mahallah = "Please select a mahallah.";
-    }
-
-    if (!pickupTime || pickupTime < "07:00" || pickupTime > "22:00") {
-      newErrors.pickupTime =
-        "Pickup time must be between 7:00 AM and 10:00 PM.";
-    }
+    const newErrors = validateCheckout(values);
 
     setErrors(newErrors);
 

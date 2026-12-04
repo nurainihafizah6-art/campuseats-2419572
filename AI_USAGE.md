@@ -51,3 +51,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: To guide me step by step for Lab 7 especially about the Firestore security rules and my personal popularity sorting feature
 - What I kept, changed or rejected, and why: I added popularity editing controls to the vendor dashboard so the shop owner can update the popularity score of each menu item.
 - One thing that AI got wrong and how I fixed it: During security testing, the AI initially guided me to test older order that did not contain the vendorOwnerUid field which leads to error when Firestore evaluated the security rule. Then, I checked the order document and used a suitable order to complete the security test successfully
+
+## Week 8
+
+- Tool(s): ChatGPT
+- What I asked for: to guide me for Lab 8 especially in creating automated tests, deploying CampusEats using Firebase Hosting and testing my personal sorting feature
+- What I kept, changed or rejected, and why: I used memo, useCallback and useMemo to reduce unnecessary re-renders and lazy loading to split the dashboard and admin pages. I also moved my sorting logic from Firestore queries into a pure function in features.js so that I could test it independently without connecting to Firebase
+- One thing that AI got wwrong and how I fixed it: The AI initially accept the order placed using vendor account as sufficient evidence of the student ordering process during live application testing. However, vendor account did not specifically demonstrate ordering from student's perspective. So, I completed another mobile test using a student account to verify that the ordering process also worked for students, not only for vendor
